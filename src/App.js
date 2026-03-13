@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { Provider } from "react-redux";
+import { ConfigProvider } from "antd";
+import "antd/dist/reset.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import store from "./redux/store";
+import AppLayout from "./components/AppLayout";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const antTheme = {
+  token: {
+    colorPrimary: "#3b82f6",
+    borderRadius: 10,
+    fontFamily: "'Segoe UI', system-ui, sans-serif",
+    colorBgContainer: "#ffffff",
+  },
+};
+
+const App = () => (
+  <Provider store={store}>
+    <ConfigProvider theme={antTheme}>
+      <AppLayout />
+    </ConfigProvider>
+  </Provider>
+);
 
 export default App;
